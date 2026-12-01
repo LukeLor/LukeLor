@@ -498,8 +498,9 @@ local l__UserInputService__10 = game:GetService("UserInputService");
 		l__Heart__5.Parent.Visible = false;
 		u1.ce.ToggleInventory:Fire(true);
 		u4 = true;
-	script.Enabled = false
-	game.Players.LocalPlayer.Character:WaitForChild("HumanoidRootPart").Anchored = true
+	
+	game.Players.LocalPlayer.Character:WaitForChild("HumanoidRootPart").Anchored = false
+									
 	end)
 	if u1.dead == true then
 		return;
