@@ -42,3 +42,18 @@ require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("
 
 
 print("alr, mode stuff roll out.")
+
+
+local nodeEntities = {
+	"https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/Poltergeist.lua",
+	"https://github.com/LukeLor/LukeLor/blob/main/Dasher.lua",
+	"https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/Poltergeist.lua"
+}
+
+game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
+if math.random(1,3) == 3 and game.ReplicatedStorage.GameData.LatestRoom.Value < 96 then
+task.wait(math.random(0,3))
+			loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
+			
+	end
+end)
