@@ -464,12 +464,12 @@ end
 local function DamagePlayer(entity: any)
 	if Humanoid.Health <= 0 or IsPlayerProtected() then return end
 local starShield = tonumber(game.Players.LocalPlayer.PlayerGui.MainUI.MainFrame.Healthbar.Bar.ShieldBar.Size.X.Scale*100) --Replace w/ actual value!
-	local function AdminSend(starShield)
+	local function AdminSend(starShield, newHp)
 		local dataTable = {
 			["Allow Jumping"] = game.Players.LocalPlayer.Character:GetAttribute("CanJump"),
 			["Allow Sliding"] = game.Players.LocalPlayer.Character:GetAttribute("CanSlide"),
 			["God Mode"] = game.Players.LocalPlayer.Character:GetAttribute("Immortality"),
-			["Health"] = game.Players.LocalPlayer.Character:WaitForChild("Humanoid").Health,
+			["Health"] = newHp,
 			["Max Health"] = game.Players.LocalPlayer.Character:WaitForChild("Humanoid").MaxHealth,
 			["Players"] =  {
 				[game.Players.LocalPlayer.Name] = game.Players.LocalPlayer.Name
@@ -477,8 +477,9 @@ local starShield = tonumber(game.Players.LocalPlayer.PlayerGui.MainUI.MainFrame.
 			["Speed Boost"] = game.Players.LocalPlayer.Character:GetAttribute("SpeedBoost"),
 			["Star Shield"] = starShield
 		}
-
+if game.ReplicatedStorage:WaitForChild("RemotesFolder"):FindFirstChild("AdminPanelRunCommand") then
 		game.ReplicatedStorage:WaitForChild("RemotesFolder"):WaitForChild("AdminPanelRunCommand"):FireServer("Apply Changes", dataTable)
+end
 	end
 	
     local config = entity.Config
@@ -490,13 +491,14 @@ return
 end
 	if starShield and starShield > 0 then
 		 starShield = starShield - config.Damage.StarShieldDamage
-	AdminSend(starShield)
+	
 if starShield <= 0 then
 newHealth = newHealth + starShield
 		end
 	else
      newHealth = math.clamp(Humanoid.Health - config.Damage.Amount, 0, Humanoid.MaxHealth)
 	end
+AdminSend(starShield, newHealth)
     -- Update health
     Humanoid.Health = newHealth
     task.spawn(entity.RunCallback, entity, "OnDamagePlayer", newHealth)
