@@ -802,7 +802,7 @@ local l__UserInputService__10 = game:GetService("UserInputService");
 					if messups >= 4 then
 						game.Players.LocalPlayer.Character:WaitForChild("Humanoid").Health = 0
 													
-					--	game.ReplicatedStorage.EntityInfo.DeathHint:FireServer({"You died to what <i>I</i> like to call Drainer.", "I must admit, I'm clever in naming these things.", "Heh, <i>Drainer,</i> 'cuz it's made of <i>water!</i>", "Anyways, enough joking around.", "Try not to let it make contact next time, alright?", "Otherwise, you'll have to try getting outta its grasp.", "Okay, off you go now!"}, "Blue")
+						firesignal(game.ReplicatedStorage:WaitForChild("RemotesFolder").DeathHint.OnClientEvent, {"You died to what <i>I</i> like to call Drainer.", "I must admit, I'm clever in naming these things.", "Heh, <i>Drainer,</i> 'cuz it's made of <i>water!</i>", "Anyways, enough joking around.", "Try not to let it make contact next time, alright?", "Otherwise, you'll have to try getting outta its grasp.", "Okay, off you go now!"}, "Blue")
 					endmini = true
 					local blob = script.Parent.Blob:Clone()
 					blob.Anchored = false
