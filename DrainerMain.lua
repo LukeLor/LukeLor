@@ -348,7 +348,11 @@ local function Move(node:Part)
 	local path = game:GetService("PathfindingService"):FindPathAsync(entity.CharTemp.HumanoidRootPart.Position,node.Position)
 	local oldnodepos = node.Position
 	repeat task.wait()
-
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			charClone.HumanoidRootPart.Anchored = true
+		else
+			charClone.HumanoidRootPart.Anchored = false
+		end
 		for _, waypoint in path:GetWaypoints() do
 			ControllerManager.MovingDirection = (waypoint.Position-entity.CharTemp.HumanoidRootPart.Position).Unit
 			ControllerManager.FacingDirection = (waypoint.Position-entity.CharTemp.HumanoidRootPart.Position).Unit
@@ -379,13 +383,21 @@ rp.Transparency = 1
 						break
 					end
 
-
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			charClone.HumanoidRootPart.Anchored = true
+		else
+			charClone.HumanoidRootPart.Anchored = false
+		end
 				until(entity.CharTemp.HumanoidRootPart.Position - waypoint.Position).Magnitude <= 7   
 
 			end
 			--	break
 		end
-
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			charClone.HumanoidRootPart.Anchored = true
+		else
+			charClone.HumanoidRootPart.Anchored = false
+		end
 	until (entity.CharTemp.HumanoidRootPart.Position - node.Position).Magnitude <= 7 
 end
 
@@ -438,6 +450,7 @@ charClone.HumanoidRootPart.Anchored = true
 			CrucifixEntity(entity, tool)
 			touched = true
 		else
+					touched = true
 			local cMinigame = coroutine.create(function()
 							
 loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
@@ -832,7 +845,13 @@ while task.wait() do
 		folder:Destroy()
 	
 		return
+	else
+			if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			charClone.HumanoidRootPart.Anchored = true
+		else
+			charClone.HumanoidRootPart.Anchored = false
+		end
 	end
 	
-	Move(game.Players.LocalPlayer.Character:WaitForChild("HumanoidRootPart"))
+
 end
