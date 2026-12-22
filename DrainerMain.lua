@@ -135,6 +135,16 @@ end
 if charClone:FindFirstChildOfClass("Pants") then
 	charClone:FindFirstChildOfClass("Pants"):Destroy()
 end
+local crouch = nil
+if game.Players.LocalPlayer.Character:WaitForChild("Animations"):FindFirstChild("Crouch") then
+	crouch = charClone.Humanoid:LoadAnimation(game.Players.LocalPlayer.Character:WaitForChild("Animations"):WaitForChild("Crouch"))
+	--crouch:Play()
+end
+local idle = nil
+if game.Players.LocalPlayer.Character:WaitForChild("Animations"):FindFirstChild("Crouch") then
+	idle = charClone.Humanoid:LoadAnimation(game.Players.LocalPlayer.Character:WaitForChild("Animations"):WaitForChild("Idle"))
+--	idle:Play()
+end
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Modules = {
@@ -348,7 +358,49 @@ local function Move(node:Part)
 	local path = game:GetService("PathfindingService"):FindPathAsync(entity.CharTemp.HumanoidRootPart.Position,node.Position)
 	local oldnodepos = node.Position
 	repeat task.wait()
-
+if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			entity.ControllerManager.BaseMoveSpeed = 0
+			if walk ~= nil then
+				walk:Stop()
+			end
+			if idle ~= nil then
+				if not idle.IsPlaying then
+					idle:Play()
+					end
+			end
+			if crouch ~= nil then
+				crouch:Stop()
+			end
+		else
+			if game.Players.LocalPlayer.Character:GetAttribute("Crouching") == true then
+				entity.ControllerManager.BaseMoveSpeed = 11
+				if walk ~= nil then
+					walk:Stop()
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					if not crouch.IsPlaying then
+						crouch:Play()
+						end
+				end
+			else
+				entity.ControllerManager.BaseMoveSpeed = 16
+				
+				if walk ~= nil then
+					if not walk.IsPlaying then
+						walk:Play()
+						end
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					crouch:Stop()
+				end
+				end
+		end
 		for _, waypoint in path:GetWaypoints() do
 			ControllerManager.MovingDirection = (waypoint.Position-entity.CharTemp.HumanoidRootPart.Position).Unit
 			ControllerManager.FacingDirection = (waypoint.Position-entity.CharTemp.HumanoidRootPart.Position).Unit
@@ -379,13 +431,97 @@ rp.Transparency = 1
 						break
 					end
 
-	
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			entity.ControllerManager.BaseMoveSpeed = 0
+			if walk ~= nil then
+				walk:Stop()
+			end
+			if idle ~= nil then
+				if not idle.IsPlaying then
+					idle:Play()
+					end
+			end
+			if crouch ~= nil then
+				crouch:Stop()
+			end
+		else
+			if game.Players.LocalPlayer.Character:GetAttribute("Crouching") == true then
+				entity.ControllerManager.BaseMoveSpeed = 11
+				if walk ~= nil then
+					walk:Stop()
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					if not crouch.IsPlaying then
+						crouch:Play()
+						end
+				end
+			else
+				entity.ControllerManager.BaseMoveSpeed = 16
+				
+				if walk ~= nil then
+					if not walk.IsPlaying then
+						walk:Play()
+						end
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					crouch:Stop()
+				end
+				end
+		end
 				until(entity.CharTemp.HumanoidRootPart.Position - waypoint.Position).Magnitude <= 7   
 
 			end
 			--	break
 		end
-	
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+			entity.ControllerManager.BaseMoveSpeed = 0
+			if walk ~= nil then
+				walk:Stop()
+			end
+			if idle ~= nil then
+				if not idle.IsPlaying then
+					idle:Play()
+					end
+			end
+			if crouch ~= nil then
+				crouch:Stop()
+			end
+		else
+			if game.Players.LocalPlayer.Character:GetAttribute("Crouching") == true then
+				entity.ControllerManager.BaseMoveSpeed = 11
+				if walk ~= nil then
+					walk:Stop()
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					if not crouch.IsPlaying then
+						crouch:Play()
+						end
+				end
+			else
+				entity.ControllerManager.BaseMoveSpeed = 16
+				
+				if walk ~= nil then
+					if not walk.IsPlaying then
+						walk:Play()
+						end
+				end
+				if idle ~= nil then
+					idle:Stop()
+				end
+				if crouch ~= nil then
+					crouch:Stop()
+				end
+				end
+		end
 	until (entity.CharTemp.HumanoidRootPart.Position - node.Position).Magnitude <= 7 
 end
 
@@ -665,7 +801,8 @@ local l__UserInputService__10 = game:GetService("UserInputService");
 					l__Heart__5.Messup:Play();
 					if messups >= 4 then
 						game.Players.LocalPlayer.Character:WaitForChild("Humanoid").Health = 0
-						game.ReplicatedStorage.EntityInfo.DeathHint:FireServer({"You died to what <i>I</i> like to call Drainer.", "I must admit, I'm clever in naming these things.", "Heh, <i>Drainer,</i> 'cuz it's made of <i>water!</i>", "Anyways, enough joking around.", "Try not to let it make contact next time, alright?", "Otherwise, you'll have to try getting outta its grasp.", "Okay, off you go now!"}, "Blue")
+													
+					--	game.ReplicatedStorage.EntityInfo.DeathHint:FireServer({"You died to what <i>I</i> like to call Drainer.", "I must admit, I'm clever in naming these things.", "Heh, <i>Drainer,</i> 'cuz it's made of <i>water!</i>", "Anyways, enough joking around.", "Try not to let it make contact next time, alright?", "Otherwise, you'll have to try getting outta its grasp.", "Okay, off you go now!"}, "Blue")
 					endmini = true
 					local blob = script.Parent.Blob:Clone()
 					blob.Anchored = false
@@ -835,6 +972,49 @@ while task.wait() do
 		return
 	
 	end
-	
+	if game.Players.LocalPlayer.Character:GetAttribute("Hiding") == true then
+		entity.ControllerManager.BaseMoveSpeed = 0
+		if walk ~= nil then
+			walk:Stop()
+		end
+		if idle ~= nil then
+			if not idle.IsPlaying then
+				idle:Play()
+			end
+		end
+		if crouch ~= nil then
+			crouch:Stop()
+		end
+	else
+		if game.Players.LocalPlayer.Character:GetAttribute("Crouching") == true then
+			entity.ControllerManager.BaseMoveSpeed = 11
+			if walk ~= nil then
+				walk:Stop()
+			end
+			if idle ~= nil then
+				idle:Stop()
+			end
+			if crouch ~= nil then
+				if not crouch.IsPlaying then
+					crouch:Play()
+				end
+			end
+		else
+			entity.ControllerManager.BaseMoveSpeed = 16
+
+			if walk ~= nil then
+				if not walk.IsPlaying then
+					walk:Play()
+				end
+			end
+			if idle ~= nil then
+				idle:Stop()
+			end
+			if crouch ~= nil then
+				crouch:Stop()
+			end
+		end
+	end
+	Move(game.Players.LocalPlayer.Character:WaitForChild("HumanoidRootPart"))
 
 end
