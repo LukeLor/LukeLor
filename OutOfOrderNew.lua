@@ -17,6 +17,8 @@ end
 local LoopM = CustomSound("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/IsolatedLightDeathLoopNew.mp3", 1, "IsolatedLightDeathLoop")
 local EndM = CustomSound("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/IsolatedLightDeathEnd.mp3", 1, "IsolatedLightDeathEnd")
 
+
+
 local ILChaseHappened = false
 local floorsToText = {
 	["Hotel"] = "The Hotel",
@@ -58,9 +60,15 @@ local preventNodeSpawns = {
 "A120",
 "BackdoorRush"
 }
+local Character = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
 
 local drainerChance = 0
 
+
+Character:WaitForChild("Humanoid").Died:Connect(function)
+
+end)
+	
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
 		drainerChance += 1
 	if math.random(1,100) <= drainerChance then
