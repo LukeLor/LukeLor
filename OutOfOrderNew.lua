@@ -20,6 +20,11 @@ local EndM = CustomSound("https://raw.githubusercontent.com/LukeLor/LukeLor/refs
 
 
 local ILChaseHappened = false
+local ICVal = Instance.new("BoolValue")
+ICVal.Parent = game.ReplicatedStorage.GameData
+ICVal.Name = "IsolatedLightChaseHappened"
+ICVal.Value = false
+
 local floorsToText = {
 	["Hotel"] = "The Hotel",
 	["Mines"] = "The Mines",
@@ -78,8 +83,10 @@ local pearlChance = 0
 
 
 Character:WaitForChild("Humanoid").Died:Connect(function()
+		if ILChaseHappened == false then
 if table.find(OutOfOrderEntities, tostring(game.ReplicatedStorage.GameStats["Player_"..game.Players.LocalPlayer].Total.DeathCause.Value)) then
 loadstring(game:HttpGet("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/IsolatedLightBg.lua"))()
+		end
 	end
 end)
 	
