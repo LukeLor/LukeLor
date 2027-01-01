@@ -86,7 +86,7 @@ end)
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
 		drainerChance += 1
 		pearlChance += 0.3
-		task.wait(4)
+		task.wait(math.random(0,3))
 		for _, preventingEntity in preventNodeSpawns do
 				if workspace:FindFirstChild(preventingEntity) then
 					repeat task.wait(1) print("Entity is waiting to spawn...") until not workspace:FindFirstChild(preventingEntity)
@@ -101,7 +101,6 @@ game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Con
 			pearlChance = 0
 		end
 if math.random(1,3) == 3 and game.ReplicatedStorage.GameData.LatestRoom.Value < 96 then
-task.wait(math.random(0,3))
 				loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
 	end
 end)
