@@ -58,11 +58,14 @@ local preventNodeSpawns = {
 "A120",
 "BackdoorRush"
 }
+
 local drainerChance = 0
+
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
+		drainerChance += 1
 	if math.random(1,100) <= drainerChance then
-			--Spawn Drainer
-			
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/DrainerMain.lua"))()
+			drainerChance = 0
 	end
 if math.random(1,3) == 3 and game.ReplicatedStorage.GameData.LatestRoom.Value < 96 then
 task.wait(math.random(0,3))
@@ -74,3 +77,4 @@ task.wait(math.random(0,3))
 				loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
 	end
 end)
+
