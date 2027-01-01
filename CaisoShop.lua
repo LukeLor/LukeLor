@@ -23,10 +23,8 @@ if met then
 	door.PrimaryPart = door:FindFirstChildOfClass("BasePart")
 	
 	end
-else
-	return
+
 	--No shop!!!
-end
 
   local roomCFrame = door.PrimaryPart.CFrame      --CFrame.new(0,0,0) --REPLACE FOR REAL ENTRY CFRAME!
   loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Functions.lua"))()
@@ -277,4 +275,6 @@ Shop:Destroy()
 				require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Shop removed.",true)
 		end	
 	end)
+	else
+	return
 end
