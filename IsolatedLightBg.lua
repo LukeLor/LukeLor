@@ -38,8 +38,9 @@ function CustomSound(soundLink, vol, sndName)
 end
 local shouldDetect = true
 print("Waiting for plr to die")
-Camera.ChildAdded:Connect(function(Child)
-    if Child.Name ~= DeathName then return end
+task.wait(1.5)
+--Camera.ChildAdded:Connect(function(Child)
+    if not Camera:FindFirstChild(DeathName) then return end
     if shouldDetect==false then return end
   --[[  for _, Asset in Music:GetChildren() do
         if Asset:IsA("Sound") then
@@ -161,4 +162,4 @@ LightOSTEnd.Parent = LightOST
 	end
 			--CustomSound("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/LLMuffledNew.mp3", 1, "Little_DeathHint")
 
-end)
+--end)
