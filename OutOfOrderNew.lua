@@ -86,6 +86,7 @@ end)
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
 		drainerChance += 1
 		pearlChance += 0.3
+		task.wait(4)
 		for _, preventingEntity in preventNodeSpawns do
 				if workspace:FindFirstChild(preventingEntity) then
 					repeat task.wait(1) print("Entity is waiting to spawn...") until not workspace:FindFirstChild(preventingEntity)
