@@ -243,7 +243,8 @@ local c = coroutine.create(function()
 		if (character:WaitForChild("HumanoidRootPart").Position - pearl.PrimaryPart.Position).Magnitude <= 4.7 then
 			character:WaitForChild("Humanoid").Health -= 0.25
 		firesignal(game.ReplicatedStorage:WaitForChild("RemotesFolder").DeathHint.OnClientEvent, {"You died to what I call Pearl.", "It's quite a simplistic entity if <i>I</i> say <i>myself.</i>", "All you gotta do is run, or <i>ahem...</i>", "...crucify,", "...Pearl!", "So, yeah.", "Goodluck next time!"}, "Blue")
-			local hasTool, tool = PlayerHasOut({"Crucifix","Isolated Chain"}, false)
+			game.ReplicatedStorage.GameStats["Player_"..game.Players.LocalPlayer.Name].Total.DeathCause.Value = "Pearl"
+				local hasTool, tool = PlayerHasOut({"Crucifix","Isolated Chain"}, false)
 			if hasTool and tool and not pearl:GetAttribute("BeingBanished") then
 				CrucifixEntity(pearl, tool)
 			
