@@ -77,7 +77,7 @@ local drainerChance = 0
 
 
 Character:WaitForChild("Humanoid").Died:Connect(function()
-if table.find(OutOfOrderEntities, tostring(game.ReplicatedStorage.GameStats["Player_"..game.Players.LocalPlayer].Cause.Value)) then
+if table.find(OutOfOrderEntities, tostring(game.ReplicatedStorage.GameStats["Player_"..game.Players.LocalPlayer].Total.DeathCause.Value)) then
 loadstring(game:HttpGet("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/IsolatedLightBg.lua"))()
 	end
 end)
