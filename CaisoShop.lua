@@ -38,9 +38,7 @@ local wave = module:LoadAnimation(CaisoObj, game.Workspace.CaisoShop.Caiso.RawAn
 local purchase = module:LoadAnimation(CaisoObj, game.Workspace.CaisoShop.Caiso.RawAnimations.Purchase)
 
 wave:Play()
-task.delay(1, function()
-	purchase:Play()
-end)
+
 
 
 task.wait(wave.Time)
@@ -230,8 +228,10 @@ Shop.PrimaryPart.CanCollide = false
   local chainPrompt = Shop.Shop.IsolatedChainPurchase.Body.PurchasePrompt
  chainPrompt.Triggered:Connect(function()
 --Haha, just caption that you cant pick up. (For now.)
-			require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("The item won't be picked up, but hey, nothing got wasted!",true)--thought
-   local CustomAchievements = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Custom-Achievements/main/init.luau"))()
+			require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("I can't grab this yet.","thought")--thought
+				purchase:Play()
+  --[[ local CustomAchievements = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Custom-Achievements/main/init.luau"))()
+		
  CustomAchievements:Grant({
     Identifier = "OutOfOrder_BuyFromCaiso",
     Title = "Fair Trade",
@@ -241,15 +241,26 @@ Shop.PrimaryPart.CanCollide = false
 }, {
     CheckOwned = false,
     Remember = false
-})
+})]]
 		end)
-	local gumdropPrompt = Shop.Shop.Gumdrop.Root.Outer.PurchasePrompt
-	gumdropPrompt.Parent.Parent.Anchored = true
+	local gumdropPrompt = Shop.Shop.KeyFinder.Handle.PurchasePrompt
+	gumdropPrompt.Parent.Anchored = true
  gumdropPrompt.Triggered:Connect(function()
 --Haha, just caption that you cant pick up. (For now.)
-			require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Nothing can be done with this yet...",true)--thought		
+			require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Nothing can be done with this yet...","thought")--thought	
+			purchase:Play()
 		end)
-	game.Players.LocalPlayer.Character:PivotTo(Shop.PrimaryPart.CFrame)
+	local glassPrompt = Shop.Shop.Optionals.MagnifyingGlass.Handle.PurchasePrompt
+	glassPrompt.Parent.Anchored = true
+ glassPrompt.Triggered:Connect(function()
+--Haha, just caption that you cant pick up. (For now.)
+				purchase:Play()
+			require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Maybe if I had a specific currency on me, I could get this.","thought")--thought
+			task.wait(2)
+				require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Something's telling me that I won't be able to get said currency for a while...","thought")
+		
+		end)
+	--game.Players.LocalPlayer.Character:PivotTo(Shop.PrimaryPart.CFrame)
 	
 --	require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Player Teleported.",true)
 
