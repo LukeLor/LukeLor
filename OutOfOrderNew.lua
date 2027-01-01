@@ -46,7 +46,7 @@ print("alr, mode stuff roll out.")
 
 local nodeEntities = {
 	--"https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/Poltergeist.lua",
-	"https://github.com/LukeLor/LukeLor/blob/main/Dasher.lua",
+	"https://github.com/LukeLor/LukeLor/blob/main/Dasher.lua?raw=true",
 	"https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/Poltergeist.lua"
 }
 local preventNodeSpawns = {
@@ -55,14 +55,22 @@ local preventNodeSpawns = {
 "BashMoving",
 "Scribbles",
 "A60",
-"A120"
+"A120",
+"BackdoorRush"
 }
+local drainerChance = 0
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
-	task.wait(4)
-		
+	if math.random(1,100) <= drainerChance then
+			--Spawn Drainer
+			
+	end
 if math.random(1,3) == 3 and game.ReplicatedStorage.GameData.LatestRoom.Value < 96 then
 task.wait(math.random(0,3))
-			loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
-			
+			for _, preventingEntity in preventNodeSpawns do
+				if workspace:FindFirstChild(preventingEntity) then
+					repeat task.wait(1) print("Entity is waiting to spawn...") until not workspace:FindFirstChild(preventingEntity)
+			    end 
+			end
+				loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
 	end
 end)
