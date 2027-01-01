@@ -60,13 +60,26 @@ local preventNodeSpawns = {
 "A120",
 "BackdoorRush"
 }
+
+local OutOfOrderEntities = {
+	"Poltergeist",
+	"Dasher",
+	"Drainer",
+	"Pearl",
+	"Isolated Light",
+	"The Universal Eye",
+	"Stomper"
+}
+
 local Character = game.Players.LocalPlayer.Character or game.Players.LocalPlayer.CharacterAdded:Wait()
 
 local drainerChance = 0
 
 
-Character:WaitForChild("Humanoid").Died:Connect(function)
-
+Character:WaitForChild("Humanoid").Died:Connect(function()
+if table.find(OutOfOrderEntities, tostring(game.ReplicatedStorage.GameStats["Player_"..game.Players.LocalPlayer].Cause.Value)) then
+loadstring(game:HttpGet("https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/IsolatedLightBg.lua"))()
+	end
 end)
 	
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
