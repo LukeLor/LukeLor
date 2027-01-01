@@ -49,8 +49,17 @@ local nodeEntities = {
 	"https://github.com/LukeLor/LukeLor/blob/main/Dasher.lua",
 	"https://raw.githubusercontent.com/LukeLor/LukeLor/refs/heads/main/Poltergeist.lua"
 }
-
+local preventNodeSpawns = {
+"RushMoving",
+"AmbushMoving",
+"BashMoving",
+"Scribbles",
+"A60",
+"A120"
+}
 game.ReplicatedStorage.GameData.LatestRoom.GetPropertyChangedSignal("Value"):Connect(function()
+	task.wait(4)
+		
 if math.random(1,3) == 3 and game.ReplicatedStorage.GameData.LatestRoom.Value < 96 then
 task.wait(math.random(0,3))
 			loadstring(game:HttpGet(nodeEntities[math.random(1,#nodeEntities)]))()
