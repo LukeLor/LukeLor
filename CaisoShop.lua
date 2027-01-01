@@ -276,5 +276,6 @@ Shop:Destroy()
 		end	
 	end)
 	else
+	warn("no shop, no condition met")
 	return
 end
